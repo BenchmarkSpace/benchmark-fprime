@@ -289,6 +289,10 @@ endfunction(fpp_setup_autocode)
 function(fpp_to_modules CURRENT_MODULE FILE_LIST OUTPUT_VAR)
     init_variables(OUTPUT_DATA)
     foreach(INCLUDE IN LISTS FILE_LIST)
+        # The fpp tools emit Windows-side paths with backslashes, while the module
+        # properties are keyed from CMake's forward-slash path forms. Normalise the
+        # key before lookup or the property is missed on Windows.
+        string(REPLACE "\\" "/" INCLUDE "${INCLUDE}")
         get_property(MODULE_OF_INCLUDE GLOBAL PROPERTY "FPRIME_${INCLUDE}_MODULE")
         fprime_cmake_ASSERT("File module not set in sub-build: ${INCLUDE}"
             NOT "${MODULE_OF_INCLUDE}" STREQUAL "NOTFOUND")

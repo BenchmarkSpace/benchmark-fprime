@@ -624,8 +624,14 @@ macro(fprime_cmake_ASSERT MESSAGE)
     if (${ARGN})
     else ()
         string(REPLACE ";" " " FPRIME_INTERNAL_STRING_FROM_ARGN "${ARGN}")
+        # Backslashes in Windows paths re-enter CMake's argument parser when the
+        # variables below are interpolated into the quoted message and form invalid
+        # escapes (e.g. \U in C:\Users), turning the assertion itself into a syntax
+        # error. Slash them off before the message is built.
+        string(REPLACE "\\" "/" FPRIME_INTERNAL_STRING_FROM_ARGN "${FPRIME_INTERNAL_STRING_FROM_ARGN}")
+        string(REPLACE "\\" "/" FPRIME_INTERNAL_ASSERT_MESSAGE "${MESSAGE}")
         message(FATAL_ERROR " ----------------------------------------\n"
-            " Assertion (${FPRIME_INTERNAL_STRING_FROM_ARGN}) failed with message '${MESSAGE}'. In:\n"
+            " Assertion (${FPRIME_INTERNAL_STRING_FROM_ARGN}) failed with message '${FPRIME_INTERNAL_ASSERT_MESSAGE}'. In:\n"
             "     ${CMAKE_CURRENT_FUNCTION_LIST_FILE}:${CMAKE_CURRENT_FUNCTION_LIST_LINE}\n"
             " ----------------------------------------\n")
     endif()
