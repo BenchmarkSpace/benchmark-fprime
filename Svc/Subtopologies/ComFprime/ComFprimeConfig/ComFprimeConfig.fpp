@@ -7,11 +7,14 @@ module ComFprimeConfig {
     }
     
     module StackSizes {
-        constant comQueue   = 64 * 1024
+        # FreeRTOS words. 4 Ki words = 16 KiB; the reference 64*1024 value is
+        # in FreeRTOS words too, which means a 256 KiB stack - larger than
+        # the whole configTOTAL_HEAP_SIZE (128 KiB) on the MAAVRIC ACB.
+        constant comQueue   = 4 * 1024
     }
 
     module Priorities {
-        constant comQueue   = 29
+        constant comQueue   = 2
     }
 
     module CpuAffinities {
@@ -19,10 +22,17 @@ module ComFprimeConfig {
     }
 
     # Queue configuration constants
+    #
+    # Sized for the MAAVRIC ACB (SAMV71Q21B, 384 KiB SRAM): the newlib heap
+    # for Fw::MallocAllocator runs from _end (0x20438F98) to __ram_end__
+    # (0x2045FFFC), ~159 KiB. events+tlm travel as Fw::ComBuffer
+    # (506 B serialized), file as Fw::Buffer. Depths below keep the ComQueue
+    # chunk at ~43 KiB and the buffer manager at ~42 KiB, leaving ~70 KiB of
+    # heap for everything else.
     module QueueDepths {
-        constant events      = 100            
-        constant tlm         = 500            
-        constant file        = 100           
+        constant events      = 25
+        constant tlm         = 60
+        constant file        = 10
     }
 
     module QueuePriorities {
@@ -36,8 +46,8 @@ module ComFprimeConfig {
         constant frameAccumulatorSize  = 2048     
         constant commsBuffSize         = 2048      
         constant commsFileBuffSize     = 3000      
-        constant commsBuffCount        = 20      
-        constant commsFileBuffCount    = 30        
+        constant commsBuffCount        = 8       
+        constant commsFileBuffCount    = 8        
         constant commsBuffMgrId        = 200      
     }
 }
