@@ -262,7 +262,7 @@ function(fpp_setup_autocode MODULE_NAME AC_INPUT_FILES)
         set(FPRIME_JSON_VERSION_FILE "${CMAKE_BINARY_DIR}/versions/version.json")
         add_custom_command(
             OUTPUT ${GENERATED_DICT}
-            COMMAND ${FPRIME_FPP_TO_DICT_WRAPPER}
+            COMMAND "${PYTHON}" "${FPRIME_FPP_TO_DICT_WRAPPER}"
                 "--executable" "${FPP_TO_DICT}"
                 "--cmake-bin-dir" "${CMAKE_CURRENT_BINARY_DIR}"
                 "--jsonVersionFile" "${FPRIME_JSON_VERSION_FILE}"
