@@ -3,7 +3,12 @@ module ComFprimeConfig {
     constant BASE_ID = 0x03000000
     
     module QueueSizes {
-        constant comQueue    = 50
+        # The F4.4 Os::Generic::PriorityQueue mallocs every component queue from
+        # the newlib heap: comQueue's own FPP queue is a 50-deep, 528-byte-slot
+        # allocation (26.4 KiB) that only feeds the ComQueue component's sched
+        # path on this deployment - 10 is ample and frees the heap for the
+        # comms buffers.
+        constant comQueue    = 10
     }
     
     module StackSizes {
@@ -23,16 +28,19 @@ module ComFprimeConfig {
 
     # Queue configuration constants
     #
-    # Sized for the MAAVRIC ACB (SAMV71Q21B, 384 KiB SRAM): the newlib heap
-    # for Fw::MallocAllocator runs from _end (0x20438F98) to __ram_end__
-    # (0x2045FFFC), ~159 KiB. events+tlm travel as Fw::ComBuffer
-    # (506 B serialized), file as Fw::Buffer. Depths below keep the ComQueue
-    # chunk at ~43 KiB and the buffer manager at ~42 KiB, leaving ~70 KiB of
-    # heap for everything else.
+    # Sized for the MAAVRIC ACB (SAMV71Q21B, 384 KiB SRAM). With the file
+    # subtopology resident, the newlib heap (Fw::MallocAllocator) must carry
+    # the FPP queue allocations too (Os::Generic::PriorityQueue): comQueue's
+    # own queue (10x528), the file components' queues (fileDownlink/fileUplink/
+    # fileManager 10x~528, prmDb 2x1068), the comQueue.configure() chunk
+    # (events 25 + tlm 20 as Fw::ComBuffer, file 8 as Fw::Buffer) and the
+    # buffer-manager pools (2048 and 3000 byte bins). Sums to ~95 KiB of the
+    # ~111 KiB arena the file stack leaves. tlm 20 = 200 ms of buffering at the
+    # 100 Hz downlink tick; file bin 8 keeps SendFile chunks moving at 460800.
     module QueueDepths {
         constant events      = 25
-        constant tlm         = 60
-        constant file        = 10
+        constant tlm         = 20
+        constant file        = 8
     }
 
     module QueuePriorities {
@@ -47,7 +55,7 @@ module ComFprimeConfig {
         constant commsBuffSize         = 2048      
         constant commsFileBuffSize     = 3000      
         constant commsBuffCount        = 8       
-        constant commsFileBuffCount    = 8        
+        constant commsFileBuffCount    = 6        
         constant commsBuffMgrId        = 200      
     }
 }
