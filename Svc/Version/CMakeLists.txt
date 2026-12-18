@@ -20,7 +20,7 @@ register_fprime_module(
     "${CMAKE_CURRENT_LIST_DIR}/Version.hpp"
   DEPENDS
     Os
-    version
+    $<$<TARGET_EXISTS:version>:version>
 )
 
 register_fprime_ut(
