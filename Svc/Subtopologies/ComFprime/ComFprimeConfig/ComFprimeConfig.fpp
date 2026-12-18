@@ -54,7 +54,7 @@ module ComFprimeConfig {
         constant frameAccumulatorSize  = 2048     
         constant commsBuffSize         = 2048      
         constant commsFileBuffSize     = 3000      
-        constant commsBuffCount        = 8       
+        constant commsBuffCount        = 6       
         constant commsFileBuffCount    = 4        
         constant commsBuffMgrId        = 200      
     }
