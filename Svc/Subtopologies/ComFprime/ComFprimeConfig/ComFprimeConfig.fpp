@@ -40,7 +40,7 @@ module ComFprimeConfig {
     module QueueDepths {
         constant events      = 25
         constant tlm         = 20
-        constant file        = 8
+        constant file        = 6
     }
 
     module QueuePriorities {
@@ -55,7 +55,7 @@ module ComFprimeConfig {
         constant commsBuffSize         = 2048      
         constant commsFileBuffSize     = 3000      
         constant commsBuffCount        = 8       
-        constant commsFileBuffCount    = 6        
+        constant commsFileBuffCount    = 4        
         constant commsBuffMgrId        = 200      
     }
 }

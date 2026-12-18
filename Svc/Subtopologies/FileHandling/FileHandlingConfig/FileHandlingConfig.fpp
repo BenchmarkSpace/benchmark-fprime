@@ -6,7 +6,7 @@ module FileHandlingConfig {
         constant fileUplink    = 10
         constant fileDownlink  = 10
         constant fileManager   = 10
-        constant prmDb         = 10
+        constant prmDb         = 2
     }
     
     module StackSizes {
