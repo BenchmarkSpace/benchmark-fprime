@@ -10,17 +10,17 @@ module FileHandlingConfig {
     }
     
     module StackSizes {
-        constant fileUplink    = 64 * 1024
-        constant fileDownlink  = 64 * 1024
-        constant fileManager   = 64 * 1024
-        constant prmDb         = 64 * 1024
+        constant fileUplink    = 4 * 1024
+        constant fileDownlink  = 4 * 1024
+        constant fileManager   = 4 * 1024
+        constant prmDb         = 1 * 1024
     }
 
     module Priorities {
-        constant fileUplink    = 24
-        constant fileDownlink  = 23
-        constant fileManager   = 22
-        constant prmDb         = 21
+        constant fileUplink    = 2
+        constant fileDownlink  = 2
+        constant fileManager   = 1
+        constant prmDb         = 1
     }
 
     module CpuAffinities {
