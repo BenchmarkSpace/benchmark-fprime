@@ -5,7 +5,7 @@ module FileHandlingConfig {
     module QueueSizes {
         constant fileUplink    = 10
         constant fileDownlink  = 10
-        constant fileManager   = 10
+        constant fileManager   = 6
         constant prmDb         = 2
     }
     
